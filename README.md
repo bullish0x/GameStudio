@@ -3,7 +3,7 @@
   <p align="center">
     Turn any supported coding-agent harness into a full game development studio.
     <br />
-    55 agents. 182 skills. One coordinated AI team.
+    55 agents. 184 skills. One coordinated AI team.
   </p>
 </p>
 
@@ -12,7 +12,7 @@
   <a href="VERSION"><img src="https://img.shields.io/badge/version-2026.06.01-blue.svg" alt="Version 2026.06.01"></a>
   <a href=".github/workflows/compatibility.yml"><img src="https://github.com/bullish0x/GameStudio/actions/workflows/compatibility.yml/badge.svg" alt="Compatibility workflow"></a>
   <a href=".agents/agents"><img src="https://img.shields.io/badge/agents-55-blueviolet" alt="55 Agents"></a>
-  <a href=".agents/skills"><img src="https://img.shields.io/badge/skills-182-green" alt="182 skills"></a>
+  <a href=".agents/skills"><img src="https://img.shields.io/badge/skills-184-green" alt="184 skills"></a>
   <a href=".agents/hooks"><img src="https://img.shields.io/badge/hooks-13-orange" alt="13 Hooks"></a>
   <a href=".agents/rules"><img src="https://img.shields.io/badge/rules-14-red" alt="14 Rules"></a>
   <a href="docs/HARNESS-COMPATIBILITY.md"><img src="https://img.shields.io/badge/harness-neutral-f5f5f5" alt="Harness neutral"></a>
@@ -63,7 +63,7 @@ The result: you still make every decision, but now you have a team that asks the
 | Category | Count | Description |
 |----------|-------|-------------|
 | **Agents** | 55 | Specialized subagents across design, programming, art, audio, narrative, QA, production, and web engines (Three.js / PixiJS / Phaser) |
-| **Skills** | 182 | Studio workflow commands plus web game-dev skills (Three.js, R3F, ECS, PixiJS, Phaser) |
+| **Skills** | 184 | Studio workflow commands plus web game-dev skills (Three.js, R3F, ECS, PixiJS, Phaser) |
 | **Hooks** | 13 | Automated validation on commits, pushes, asset changes, session lifecycle, notifications, agent audit trail, and gap detection |
 | **Rules** | 14 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, web scenes/shaders/3D assets, and more |
 | **Templates** | 41 | 38 game-production templates plus 3 collaborative protocol templates for GDDs, UX specs, ADRs, sprint plans, HUD design, accessibility, and more |

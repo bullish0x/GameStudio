@@ -37,4 +37,4 @@ owns one domain. The full contract lives in `.agents/docs/agent-core.md`.
 - Coding standards: `.agents/docs/coding-standards.md`
 - Coordination rules: `.agents/docs/coordination-rules.md`
 - Workflow: `.agents/workflows/studio.yaml`
-- OpenCode mode: `docs/OPENCODE_ADAPTER.md`
+- OpenCode-style tools and adapter setup: `docs/OPENCODE_ADAPTER.md`
