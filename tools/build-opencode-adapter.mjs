@@ -299,16 +299,17 @@ console.log("manifest written");
 
 // 7. merge global opencode.json (skills entry + gs-* deny for non-gamestudio agents)
 const cfgPath = join(OUT, "opencode.json");
-if (!DRY && existsSync(cfgPath)) {
-  const raw = readFileSync(cfgPath, "utf8");
+if (!DRY) {
+  const raw = existsSync(cfgPath) ? readFileSync(cfgPath, "utf8") : null;
   let cfg = null;
-  try { cfg = JSON.parse(raw); } catch { console.warn("skip opencode.json merge: not valid JSON"); }
-  if (cfg) {
+  try { cfg = JSON.parse(raw ?? "{}"); } catch { console.warn("skip opencode.json merge: not valid JSON"); }
+  if (cfg && typeof cfg === "object" && !Array.isArray(cfg)) {
     let changed = false;
     const skillPath = join(OUT, "vendor", "gamestudio", "skills");
     const samePath = (p) => String(p).replace(/^~/, homedir()) === skillPath;
-    cfg.skills = Array.isArray(cfg.skills) ? cfg.skills : [];
-    if (!cfg.skills.some(samePath)) { cfg.skills.push(skillPath); changed = true; }
+    cfg.skills ??= [];
+    const paths = Array.isArray(cfg.skills) ? cfg.skills : (cfg.skills.paths ??= []);
+    if (!paths.some(samePath)) { paths.push(skillPath); changed = true; }
     cfg.permissions = Array.isArray(cfg.permissions) ? cfg.permissions : [];
     const hasDeny = (action) => cfg.permissions.some(p => p.action === action && p.resource === "gs-*" && p.effect === "deny");
     for (const action of ["skill", "subagent"]) {
@@ -317,9 +318,9 @@ if (!DRY && existsSync(cfgPath)) {
     if (changed) {
       const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
       const backup = `${cfgPath}.bak.${stamp}`;
-      writeFileSync(backup, raw);
+      if (raw !== null) writeFileSync(backup, raw);
       writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + "\n");
-      console.log("merged opencode.json (backup:", backup + ")");
+      console.log(raw === null ? "created opencode.json" : `merged opencode.json (backup: ${backup})`);
     } else {
       console.log("opencode.json already configured");
     }
